@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         beautify4google
 // @namespace    http://tampermonkey.net/chenjd
-// @version      0.2
+// @version      0.3
 // @description  simplify google style
 // @author       You
 // @match        *://*.google.com/*
@@ -42,13 +42,6 @@
       display: none !important;
     }
 
-    /* 主内容宽度 */
-    #center_col,
-    #rso > div > div > div > div,
-    .srKDX {
-      width: 1000px !important;
-    }
-
     /* 布局居中 */
     .GyAeWb {
       justify-content: center !important;
@@ -59,17 +52,20 @@
       justify-content: center !important;
     }
 
-    /* 偏移调整 */
-    .s6JM6d {
-      margin-left: 240px !important;
-    }
-
     .GG4mbd {
       margin-left: 25% !important;
     }
 
-    /* 搜索框居中，左右留出按钮空间 */
     @media (min-width: 900px) {
+      /* 结果栏横跨整行网格，以页面中心为基准对齐 */
+      #rcnt #center_col {
+        grid-column: 1 / -1 !important;
+        width: min(1000px, calc(100% - 32px)) !important;
+        max-width: none !important;
+        margin-inline: auto !important;
+      }
+
+      /* 搜索框两侧留出按钮空间 */
       #searchform {
         display: block !important;
       }
